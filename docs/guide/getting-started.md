@@ -14,7 +14,7 @@ The facts about KiCad's downloads on this page come from kicad.org, read on Nove
 
 ## KiCad and the workbench
 
-The workbench image doesn't include KiCad. When we checked `asic-edu/gui-rig:2026.08`, it had no `kicad`, `pcbnew` or `kicad-cli`, and the student account in it couldn't install packages. KiCad's own Docker image doesn't help with drawing either. KiCad's [Docker page](https://www.kicad.org/download/docker/) says its images are "intended for usage of the kicad-cli binary" and that "Using the GUI environment via Docker is not supported."
+The workbench image doesn't include KiCad. When we checked `hpretl/iic-osic-tools-devcontainer:2026.11`, the image the workbench runs, it had no `kicad`, `pcbnew` or `kicad-cli`. Its student account can install Ubuntu's packages with `sudo`, but the `kicad` package Ubuntu 24.04 offers is KiCad 7.0.11, three major versions older than the KiCad 10 this course uses, and the next section explains why an older major version can't open your files. KiCad's own Docker image doesn't help with drawing either. KiCad's [Docker page](https://www.kicad.org/download/docker/) says its images are "intended for usage of the kicad-cli binary" and that "Using the GUI environment via Docker is not supported."
 
 So you draw in a KiCad installed on your own computer, which is the supported way to run the editors, and the checks run `kicad-cli` in the official image, which is what KiCad made that image for. The checks don't need `kicad-cli` or `make` on your own machine. They need Docker, and bash to run the course's scripts, which on Windows means running them in WSL.
 
